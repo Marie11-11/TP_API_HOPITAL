@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="ConsultationService"
+  targetNamespace="http://hopital.local/consultation"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="http://hopital.local/consultation"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ─ Types ──────────────────────────────────────── -->
+  <types>
+    <xsd:schema targetNamespace="http://hopital.local/consultation">
+
+      <xsd:element name="creer_consultation">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="patient_id"  type="xsd:integer"/>
+          <xsd:element name="medecin_id"  type="xsd:integer"/>
+          <xsd:element name="motif"       type="xsd:string"/>
+          <xsd:element name="date"        type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="creer_consultationResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="return" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="lister_consultations">
+        <xsd:complexType><xsd:sequence/></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="lister_consultationsResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="return" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="get_consultation">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="consultation_id" type="xsd:integer"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="get_consultationResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="return" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="changer_statut">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="consultation_id"  type="xsd:integer"/>
+          <xsd:element name="nouveau_statut"   type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="changer_statutResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="return" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="consultations_par_patient">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="patient_id" type="xsd:integer"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="consultations_par_patientResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="return" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <!-- ─ Messages ────────────────────────────────────── -->
+  <message name="creer_consultationRequest">  <part name="parameters" element="tns:creer_consultation"/></message>
+  <message name="creer_consultationResponse"> <part name="parameters" element="tns:creer_consultationResponse"/></message>
+  <message name="lister_consultationsRequest"><part name="parameters" element="tns:lister_consultations"/></message>
+  <message name="lister_consultationsResponse"><part name="parameters" element="tns:lister_consultationsResponse"/></message>
+  <message name="get_consultationRequest">    <part name="parameters" element="tns:get_consultation"/></message>
+  <message name="get_consultationResponse">   <part name="parameters" element="tns:get_consultationResponse"/></message>
+  <message name="changer_statutRequest">      <part name="parameters" element="tns:changer_statut"/></message>
+  <message name="changer_statutResponse">     <part name="parameters" element="tns:changer_statutResponse"/></message>
+  <message name="consultations_par_patientRequest"><part name="parameters" element="tns:consultations_par_patient"/></message>
+  <message name="consultations_par_patientResponse"><part name="parameters" element="tns:consultations_par_patientResponse"/></message>
+
+  <!-- ─ PortType ─────────────────────────────────────── -->
+  <portType name="ConsultationPortType">
+    <operation name="creer_consultation">
+      <input message="tns:creer_consultationRequest"/>
+      <output message="tns:creer_consultationResponse"/>
+    </operation>
+    <operation name="lister_consultations">
+      <input message="tns:lister_consultationsRequest"/>
+      <output message="tns:lister_consultationsResponse"/>
+    </operation>
+    <operation name="get_consultation">
+      <input message="tns:get_consultationRequest"/>
+      <output message="tns:get_consultationResponse"/>
+    </operation>
+    <operation name="changer_statut">
+      <input message="tns:changer_statutRequest"/>
+      <output message="tns:changer_statutResponse"/>
+    </operation>
+    <operation name="consultations_par_patient">
+      <input message="tns:consultations_par_patientRequest"/>
+      <output message="tns:consultations_par_patientResponse"/>
+    </operation>
+  </portType>
+
+  <!-- ─ Binding ──────────────────────────────────────── -->
+  <binding name="ConsultationBinding" type="tns:ConsultationPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="creer_consultation">
+      <soap:operation soapAction="creer_consultation"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="lister_consultations">
+      <soap:operation soapAction="lister_consultations"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="get_consultation">
+      <soap:operation soapAction="get_consultation"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="changer_statut">
+      <soap:operation soapAction="changer_statut"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="consultations_par_patient">
+      <soap:operation soapAction="consultations_par_patient"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <!-- ─ Service ──────────────────────────────────────── -->
+  <service name="ConsultationService">
+    <port name="ConsultationPort" binding="tns:ConsultationBinding">
+      <soap:address location="http://localhost/tp_apis_hopital/api_soap/"/>
+    </port>
+  </service>
+
+</definitions>

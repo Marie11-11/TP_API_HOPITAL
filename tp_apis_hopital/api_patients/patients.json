@@ -1,0 +1,29 @@
+{
+    "patients": [
+        {
+            "id": 1,
+            "nom": "Kolade",
+            "prenom": "Afi",
+            "age": 34,
+            "groupe_sanguin": "A+",
+            "telephone": "0197654321"
+        },
+        {
+            "id": 2,
+            "nom": "Dossou",
+            "prenom": "Barnab\u00e9",
+            "age": 52,
+            "groupe_sanguin": "O-",
+            "telephone": "0162345678"
+        },
+        {
+            "id": 3,
+            "nom": "Agossou",
+            "prenom": "Clarisse",
+            "age": 27,
+            "groupe_sanguin": "B+",
+            "telephone": "0178901234"
+        }
+    ],
+    "next_id": 5
+}

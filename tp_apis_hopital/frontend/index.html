@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SoinConnect — Système Hospitalier</title>
+<style>
+  :root {
+    --blue:     #0A2540;
+    --teal:     #00BFA6;
+    --bg:       #F0F4F8;
+    --white:    #ffffff;
+    --blue-mid: #164070;
+    --teal-dim: #009e89;
+    --muted:    #6b7c93;
+    --border:   #d0dce8;
+    --error:    #e05252;
+    --radius:   8px;
+    --shadow:   0 2px 12px rgba(10,37,64,.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--blue); min-height: 100vh; }
+
+  nav {
+    background: var(--blue); display: flex; align-items: center;
+    justify-content: space-between; padding: 0 2rem; height: 60px;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .nav-brand { color: #fff; font-size: 1.2rem; font-weight: 700; letter-spacing: .04em; }
+  .nav-brand span { color: var(--teal); }
+  .nav-tabs { display: flex; gap: .25rem; }
+  .nav-tab {
+    background: none; border: none; color: rgba(255,255,255,.65);
+    padding: .45rem 1.1rem; border-radius: var(--radius); cursor: pointer;
+    font-size: .9rem; font-weight: 500; transition: background .2s, color .2s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .nav-tab.active { background: var(--teal); color: #fff; }
+
+  .page { display: none; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  .page.active { display: block; }
+  h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--blue); }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--blue-mid); margin-bottom: .75rem; }
+
+  .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem; margin-bottom: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-bottom: .75rem; }
+  label { font-size: .8rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .04em; }
+  input, select {
+    width: 100%; padding: .55rem .8rem; border: 1.5px solid var(--border);
+    border-radius: var(--radius); font-size: .9rem; color: var(--blue);
+    background: var(--bg); transition: border .2s; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--teal); background: var(--white); }
+
+  .btn { padding: .55rem 1.2rem; border: none; border-radius: var(--radius); font-size: .88rem; font-weight: 600; cursor: pointer; transition: opacity .2s, transform .1s; }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { opacity: .88; }
+  .btn-danger { background: var(--error); color: #fff; }
+  .btn-danger:hover { opacity: .88; }
+  .btn-outline { background: none; border: 1.5px solid var(--teal); color: var(--teal); }
+  .btn-outline:hover { background: var(--teal); color: #fff; }
+  .btn-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .75rem; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th { background: var(--blue); color: #fff; padding: .6rem 1rem; text-align: left; font-weight: 600; }
+  td { padding: .6rem 1rem; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0,191,166,.05); }
+
+  .badge { display: inline-block; padding: .2rem .65rem; border-radius: 20px; font-size: .75rem; font-weight: 700; }
+  .badge-ok   { background: rgba(0,191,166,.15); color: var(--teal-dim); }
+  .badge-off  { background: rgba(224,82,82,.12);  color: var(--error); }
+  .badge-plan { background: rgba(0,191,166,.15); color: var(--teal-dim); }
+  .badge-done { background: rgba(10,37,64,.1);   color: var(--blue); }
+  .badge-ann  { background: rgba(224,82,82,.12);  color: var(--error); }
+
+  .alert { padding: .7rem 1rem; border-radius: var(--radius); font-size: .88rem; margin-top: .75rem; display: none; }
+  .alert.show { display: block; }
+  .alert-success { background: rgba(0,191,166,.12); color: #007a6a; border-left: 3px solid var(--teal); }
+  .alert-error   { background: rgba(224,82,82,.10); color: #c03030; border-left: 3px solid var(--error); }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .kpi { background: var(--white); border-radius: var(--radius); padding: 1.2rem 1rem; text-align: center; box-shadow: var(--shadow); border-top: 3px solid var(--teal); }
+  .kpi-val { font-size: 2rem; font-weight: 800; color: var(--blue); }
+  .kpi-lbl { font-size: .78rem; color: var(--muted); margin-top: .2rem; text-transform: uppercase; letter-spacing: .05em; }
+
+  .schema-box { background: var(--blue); color: rgba(255,255,255,.9); border-radius: var(--radius); padding: 1.2rem 1.5rem; font-family: 'Courier New', monospace; font-size: .82rem; line-height: 1.7; margin-bottom: 1rem; overflow-x: auto; }
+  .schema-box .kw  { color: var(--teal); }
+  .schema-box .str { color: #a8d8a8; }
+
+  .resp-box { background: #0d1b2a; color: #b0e0d8; border-radius: var(--radius); padding: 1rem; font-family: monospace; font-size: .8rem; min-height: 60px; white-space: pre-wrap; max-height: 260px; overflow-y: auto; margin-top: .75rem; }
+
+  .api-status { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .api-node { display: flex; align-items: center; gap: .6rem; background: var(--white); border-radius: var(--radius); padding: .6rem 1rem; box-shadow: var(--shadow); font-size: .85rem; font-weight: 600; color: var(--blue); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(0,191,166,.5); }
+    50%      { box-shadow: 0 0 0 6px rgba(0,191,166,0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">🏥 Soin<span>Connect</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('dashboard',this)">Tableau de bord</button>
+    <button class="nav-tab" onclick="show('patients',this)">Patients</button>
+    <button class="nav-tab" onclick="show('medecins',this)">Médecins</button>
+    <button class="nav-tab" onclick="show('consultations',this)">Consultations (SOAP)</button>
+  </div>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <h2>Tableau de bord</h2>
+  <div class="api-status">
+    <div class="api-node"><div class="dot"></div> API Patients — REST PHP</div>
+    <div class="api-node"><div class="dot"></div> API Médecins — REST PHP</div>
+    <div class="api-node"><div class="dot"></div> API Consultations — SOAP PHP</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-val" id="kpi-patients">—</div><div class="kpi-lbl">Patients</div></div>
+    <div class="kpi"><div class="kpi-val" id="kpi-medecins">—</div><div class="kpi-lbl">Médecins</div></div>
+    <div class="kpi"><div class="kpi-val" id="kpi-consults">—</div><div class="kpi-lbl">Consultations</div></div>
+    <div class="kpi"><div class="kpi-val" id="kpi-dispo">—</div><div class="kpi-lbl">Médecins disponibles</div></div>
+  </div>
+  <div class="card">
+    <h3>Architecture du système</h3>
+    <div class="schema-box">
+<span class="kw">FRONTEND</span> (HTML/JS)
+    │
+    ├──<span class="kw"> HTTP GET/POST/PUT/DELETE </span>──► <span class="str">api_patients/index.php</span>
+    │                                      └── données dans patients.json
+    │
+    ├──<span class="kw"> HTTP GET/POST/PUT/DELETE </span>──► <span class="str">api_medecins/index.php</span>
+    │                                      └── données dans medecins.json
+    │
+    └──<span class="kw"> SOAP/XML via HTTP POST  </span>──► <span class="str">api_soap/index.php</span>
+                                           ├── appelle api_patients REST
+                                           └── appelle api_medecins REST
+    </div>
+  </div>
+</div>
+
+<!-- PATIENTS -->
+<div id="page-patients" class="page">
+  <h2>Gestion des patients</h2>
+  <div class="card">
+    <h3>Ajouter un patient</h3>
+    <div class="form-row">
+      <div><label>Nom</label><input id="p-nom" placeholder="Kolade"/></div>
+      <div><label>Prénom</label><input id="p-prenom" placeholder="Afi"/></div>
+      <div><label>Âge</label><input id="p-age" type="number" placeholder="34"/></div>
+      <div><label>Groupe sanguin</label>
+        <select id="p-groupe">
+          <option>Inconnu</option><option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option><option>AB+</option>
+          <option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+      </div>
+      <div><label>Téléphone</label><input id="p-tel" placeholder="0197000000"/></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="addPatient()">➕ Ajouter</button>
+      <button class="btn btn-outline" onclick="loadPatients()">🔄 Actualiser</button>
+    </div>
+    <div id="alert-patient" class="alert"></div>
+  </div>
+  <div class="card">
+    <h3>Liste des patients</h3>
+    <div class="table-wrap">
+      <table id="table-patients">
+        <thead><tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Âge</th><th>Groupe</th><th>Téléphone</th><th>Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MEDECINS -->
+<div id="page-medecins" class="page">
+  <h2>Gestion des médecins</h2>
+  <div class="card">
+    <h3>Ajouter un médecin</h3>
+    <div class="form-row">
+      <div><label>Nom</label><input id="m-nom" placeholder="Tossou"/></div>
+      <div><label>Prénom</label><input id="m-prenom" placeholder="Dr. Rosine"/></div>
+      <div><label>Spécialité</label><input id="m-spec" placeholder="Cardiologie"/></div>
+      <div><label>Disponible</label>
+        <select id="m-dispo"><option value="true">Oui</option><option value="false">Non</option></select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="addMedecin()">➕ Ajouter</button>
+      <button class="btn btn-outline" onclick="loadMedecins()">🔄 Actualiser</button>
+    </div>
+    <div id="alert-medecin" class="alert"></div>
+  </div>
+  <div class="card">
+    <h3>Liste des médecins</h3>
+    <div class="table-wrap">
+      <table id="table-medecins">
+        <thead><tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Spécialité</th><th>Disponibilité</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CONSULTATIONS SOAP -->
+<div id="page-consultations" class="page">
+  <h2>Consultations — Service SOAP</h2>
+  <div class="card">
+    <h3>Planifier une consultation</h3>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:.8rem;">Requête SOAP envoyée à <code>api_soap/index.php</code> qui interroge les deux APIs REST.</p>
+    <div class="form-row">
+      <div><label>ID Patient</label><input id="c-pid" type="number" placeholder="1"/></div>
+      <div><label>ID Médecin</label><input id="c-mid" type="number" placeholder="2"/></div>
+      <div><label>Motif</label><input id="c-motif" placeholder="Bilan de santé"/></div>
+      <div><label>Date</label><input id="c-date" type="date"/></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="creerConsultation()">📋 Planifier</button>
+      <button class="btn btn-outline" onclick="listerConsultations()">🔄 Lister toutes</button>
+    </div>
+    <div id="alert-consult" class="alert"></div>
+    <div id="resp-consult" class="resp-box" style="display:none"></div>
+  </div>
+  <div class="card">
+    <h3>Requête SOAP envoyée</h3>
+    <div id="soap-preview" class="schema-box">— Aucune requête encore envoyée —</div>
+  </div>
+  <div class="card">
+    <h3>Consultations planifiées</h3>
+    <div class="table-wrap">
+      <table id="table-consults">
+        <thead><tr><th>ID</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Date</th><th>Statut</th><th>Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Adapter ces URLs à votre serveur PHP ──────────────
+const BASE      = window.location.origin;
+const API_PAT   = BASE + "/tp_apis_hopital/api_patients";
+const API_MED   = BASE + "/tp_apis_hopital/api_medecins";
+const API_SOAP  = BASE + "/tp_apis_hopital/api_soap";
+
+// Navigation
+function show(page, btn) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("page-" + page).classList.add("active");
+  btn.classList.add("active");
+  if (page === "patients")      loadPatients();
+  if (page === "medecins")      loadMedecins();
+  if (page === "consultations") listerConsultations();
+  if (page === "dashboard")     loadDashboard();
+}
+
+function alertBox(id, msg, ok=true) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = "alert show " + (ok ? "alert-success" : "alert-error");
+  setTimeout(() => el.classList.remove("show"), 4500);
+}
+
+// ── Dashboard ─────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const rp = await fetch(API_PAT + "/patients").then(r=>r.json());
+    document.getElementById("kpi-patients").textContent = rp.total ?? "?";
+  } catch { document.getElementById("kpi-patients").textContent = "—"; }
+  try {
+    const rm = await fetch(API_MED + "/medecins").then(r=>r.json());
+    document.getElementById("kpi-medecins").textContent = rm.total ?? "?";
+    document.getElementById("kpi-dispo").textContent = (rm.data||[]).filter(m=>m.disponible).length;
+  } catch {
+    document.getElementById("kpi-medecins").textContent = "—";
+    document.getElementById("kpi-dispo").textContent = "—";
+  }
+  document.getElementById("kpi-consults").textContent = window._consults?.length ?? 0;
+}
+
+// ── Patients ──────────────────────────────────────────
+async function loadPatients() {
+  try {
+    const r = await fetch(API_PAT + "/patients").then(r=>r.json());
+    const tb = document.querySelector("#table-patients tbody");
+    tb.innerHTML = (r.data||[]).map(p => `
+      <tr>
+        <td><b>#${p.id}</b></td><td>${p.nom}</td><td>${p.prenom}</td>
+        <td>${p.age} ans</td>
+        <td><span class="badge badge-ok">${p.groupe_sanguin}</span></td>
+        <td>${p.telephone||"—"}</td>
+        <td><button class="btn btn-danger" style="padding:.3rem .7rem;font-size:.78rem" onclick="deletePatient(${p.id})">Supprimer</button></td>
+      </tr>`).join("") || `<tr><td colspan="7" style="text-align:center;color:var(--muted)">Aucun patient</td></tr>`;
+  } catch { alertBox("alert-patient","Erreur : API Patients inaccessible",false); }
+}
+
+async function addPatient() {
+  const body = {
+    nom:    document.getElementById("p-nom").value.trim(),
+    prenom: document.getElementById("p-prenom").value.trim(),
+    age:    parseInt(document.getElementById("p-age").value),
+    groupe_sanguin: document.getElementById("p-groupe").value,
+    telephone: document.getElementById("p-tel").value.trim(),
+  };
+  if (!body.nom||!body.prenom||!body.age) { alertBox("alert-patient","Nom, prénom et âge requis",false); return; }
+  try {
+    const r = await fetch(API_PAT+"/patients",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+    if (r.status==="success") { alertBox("alert-patient",`✔ ${body.prenom} ${body.nom} ajouté (ID ${r.data.id})`); loadPatients(); }
+    else alertBox("alert-patient",r.message,false);
+  } catch { alertBox("alert-patient","Erreur réseau",false); }
+}
+
+async function deletePatient(id) {
+  if (!confirm(`Supprimer le patient #${id} ?`)) return;
+  try {
+    await fetch(API_PAT+"/patients/"+id,{method:"DELETE"});
+    alertBox("alert-patient",`Patient #${id} supprimé`);
+    loadPatients();
+  } catch { alertBox("alert-patient","Erreur réseau",false); }
+}
+
+// ── Médecins ──────────────────────────────────────────
+async function loadMedecins() {
+  try {
+    const r = await fetch(API_MED+"/medecins").then(r=>r.json());
+    const tb = document.querySelector("#table-medecins tbody");
+    tb.innerHTML = (r.data||[]).map(m => `
+      <tr>
+        <td><b>#${m.id}</b></td><td>${m.nom}</td><td>${m.prenom}</td><td>${m.specialite}</td>
+        <td><span class="badge ${m.disponible?'badge-ok':'badge-off'}">${m.disponible?'Disponible':'Indisponible'}</span></td>
+        <td>
+          <button class="btn btn-outline" style="padding:.3rem .7rem;font-size:.78rem" onclick="toggleDispo(${m.id},${m.disponible})">${m.disponible?'Marquer indispo':'Marquer dispo'}</button>
+          <button class="btn btn-danger"  style="padding:.3rem .7rem;font-size:.78rem;margin-left:.4rem" onclick="deleteMedecin(${m.id})">Supprimer</button>
+        </td>
+      </tr>`).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted)">Aucun médecin</td></tr>`;
+  } catch { alertBox("alert-medecin","Erreur : API Médecins inaccessible",false); }
+}
+
+async function addMedecin() {
+  const body = {
+    nom:       document.getElementById("m-nom").value.trim(),
+    prenom:    document.getElementById("m-prenom").value.trim(),
+    specialite:document.getElementById("m-spec").value.trim(),
+    disponible:document.getElementById("m-dispo").value==="true",
+  };
+  if (!body.nom||!body.prenom||!body.specialite) { alertBox("alert-medecin","Tous les champs sont requis",false); return; }
+  try {
+    const r = await fetch(API_MED+"/medecins",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+    if (r.status==="success") { alertBox("alert-medecin",`✔ ${body.prenom} ${body.nom} ajouté`); loadMedecins(); }
+    else alertBox("alert-medecin",r.message,false);
+  } catch { alertBox("alert-medecin","Erreur réseau",false); }
+}
+
+async function toggleDispo(id, current) {
+  try {
+    await fetch(API_MED+"/medecins/"+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({disponible:!current})});
+    loadMedecins();
+  } catch { alertBox("alert-medecin","Erreur réseau",false); }
+}
+
+async function deleteMedecin(id) {
+  if (!confirm(`Supprimer le médecin #${id} ?`)) return;
+  try {
+    await fetch(API_MED+"/medecins/"+id,{method:"DELETE"});
+    alertBox("alert-medecin",`Médecin #${id} supprimé`);
+    loadMedecins();
+  } catch { alertBox("alert-medecin","Erreur réseau",false); }
+}
+
+// ── SOAP ──────────────────────────────────────────────
+function buildSOAP(method, params) {
+  const args = Object.entries(params).map(([k,v])=>`<tns:${k}>${v}</tns:${k}>`).join("\n        ");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope
+  xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+  xmlns:tns="http://hopital.local/consultation">
+  <soapenv:Body>
+    <tns:${method}>
+      ${args}
+    </tns:${method}>
+  </soapenv:Body>
+</soapenv:Envelope>`;
+}
+
+async function soapCall(method, params={}) {
+  const env = buildSOAP(method, params);
+  document.getElementById("soap-preview").textContent = env;
+  const resp = await fetch(API_SOAP+"/", {
+    method:"POST",
+    headers:{"Content-Type":"text/xml; charset=utf-8","SOAPAction":method},
+    body: env,
+  });
+  return resp.text();
+}
+
+function extractSOAP(xml) {
+  const m = xml.match(/<[^>]*return[^>]*>([\s\S]*?)<\/[^>]*return>/i);
+  if (m) { try { return JSON.parse(m[1]); } catch { return m[1]; } }
+  return xml;
+}
+
+async function creerConsultation() {
+  const pid   = document.getElementById("c-pid").value;
+  const mid   = document.getElementById("c-mid").value;
+  const motif = document.getElementById("c-motif").value.trim();
+  const date  = document.getElementById("c-date").value;
+  if (!pid||!mid||!motif||!date) { alertBox("alert-consult","Tous les champs sont requis",false); return; }
+  try {
+    const raw    = await soapCall("creer_consultation",{patient_id:pid,medecin_id:mid,motif,date});
+    const parsed = extractSOAP(raw);
+    const box = document.getElementById("resp-consult");
+    box.style.display = "block";
+    box.textContent = typeof parsed==="object" ? JSON.stringify(parsed,null,2) : parsed;
+    if (typeof parsed==="object" && parsed.status==="success") {
+      alertBox("alert-consult","✔ Consultation planifiée avec succès");
+      listerConsultations();
+    } else alertBox("alert-consult", typeof parsed==="string"?parsed:parsed.message||"Erreur", false);
+  } catch(e) { alertBox("alert-consult","Impossible de joindre l'API SOAP. Vérifiez que PHP tourne via Apache/XAMPP.",false); }
+}
+
+window._consults = [];
+async function listerConsultations() {
+  try {
+    const raw    = await soapCall("lister_consultations",{});
+    const parsed = extractSOAP(raw);
+    if (typeof parsed==="object" && parsed.data) {
+      window._consults = parsed.data;
+      const badge = {"planifiée":"badge-plan","terminée":"badge-done","annulée":"badge-ann"};
+      document.querySelector("#table-consults tbody").innerHTML =
+        parsed.data.length===0
+          ? `<tr><td colspan="7" style="text-align:center;color:var(--muted)">Aucune consultation</td></tr>`
+          : parsed.data.map(c=>`
+              <tr>
+                <td><b>#${c.id}</b></td><td>${c.patient_nom}</td><td>${c.medecin_nom}</td>
+                <td>${c.motif}</td><td>${c.date}</td>
+                <td><span class="badge ${badge[c.statut]||''}">${c.statut}</span></td>
+                <td>
+                  <select onchange="changerStatut(${c.id},this.value)" style="font-size:.78rem;padding:.3rem">
+                    <option value="">Changer…</option>
+                    <option value="planifiée">Planifiée</option>
+                    <option value="terminée">Terminée</option>
+                    <option value="annulée">Annulée</option>
+                  </select>
+                </td>
+              </tr>`).join("");
+    }
+  } catch {}
+}
+
+async function changerStatut(id, statut) {
+  if (!statut) return;
+  try {
+    await soapCall("changer_statut",{consultation_id:id,nouveau_statut:statut});
+    alertBox("alert-consult",`Statut mis à jour → ${statut}`);
+    listerConsultations();
+  } catch { alertBox("alert-consult","Erreur SOAP",false); }
+}
+
+// Init
+loadDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+{
+    "consultations": [
+        {
+            "id": 1,
+            "patient_id": 1,
+            "medecin_id": 4,
+            "patient_nom": "Afi Kolade",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-16",
+            "statut": "planifiée"
+        },
+        {
+            "id": 2,
+            "patient_id": 1,
+            "medecin_id": 4,
+            "patient_nom": "Afi Kolade",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-16",
+            "statut": "planifiée"
+        },
+        {
+            "id": 3,
+            "patient_id": 1,
+            "medecin_id": 4,
+            "patient_nom": "Afi Kolade",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-16",
+            "statut": "planifiée"
+        },
+        {
+            "id": 4,
+            "patient_id": 1,
+            "medecin_id": 4,
+            "patient_nom": "Afi Kolade",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-16",
+            "statut": "planifiée"
+        },
+        {
+            "id": 5,
+            "patient_id": 2,
+            "medecin_id": 4,
+            "patient_nom": "Barnabé Dossou",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-23",
+            "statut": "terminée"
+        },
+        {
+            "id": 6,
+            "patient_id": 2,
+            "medecin_id": 4,
+            "patient_nom": "Barnabé Dossou",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-23",
+            "statut": "annulée"
+        },
+        {
+            "id": 7,
+            "patient_id": 2,
+            "medecin_id": 4,
+            "patient_nom": "Barnabé Dossou",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-23",
+            "statut": "planifiée"
+        },
+        {
+            "id": 8,
+            "patient_id": 2,
+            "medecin_id": 4,
+            "patient_nom": "Barnabé Dossou",
+            "medecin_nom": "Dr. Merveille GANDJI",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-16",
+            "statut": "planifiée"
+        },
+        {
+            "id": 9,
+            "patient_id": 2,
+            "medecin_id": 1,
+            "patient_nom": "Barnabé Dossou",
+            "medecin_nom": "Dr. Dr. Félix Ahouandjinou",
+            "motif": "Fièvre tiffoide",
+            "date": "2026-06-02",
+            "statut": "planifiée"
+        },
+        {
+            "id": 10,
+            "patient_id": 3,
+            "medecin_id": 1,
+            "patient_nom": "Clarisse Agossou",
+            "medecin_nom": "Dr. Dr. Félix Ahouandjinou",
+            "motif": "Grippe",
+            "date": "2026-06-21",
+            "statut": "planifiée"
+        },
+        {
+            "id": 11,
+            "patient_id": 3,
+            "medecin_id": 2,
+            "patient_nom": "Clarisse Agossou",
+            "medecin_nom": "Dr. Dr. Rosine Tossou",
+            "motif": "Grippe",
+            "date": "2026-06-23",
+            "statut": "planifiée"
+        },
+        {
+            "id": 12,
+            "patient_id": 1,
+            "medecin_id": 2,
+            "patient_nom": "Afi Kolade",
+            "medecin_nom": "Dr. Rosine Tossou",
+            "motif": "Grippe",
+            "date": "2026-06-10",
+            "statut": "planifiée"
+        },
+        {
+            "id": 13,
+            "patient_id": 2,
+            "medecin_id": 1,
+            "patient_nom": "Barnabé Dossou",
+            "medecin_nom": "Dr. Félix Ahouandjinou",
+            "motif": "Gripper",
+            "date": "2026-06-04",
+            "statut": "planifiée"
+        }
+    ],
+    "next_id": 14
+}

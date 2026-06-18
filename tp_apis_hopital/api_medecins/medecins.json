@@ -1,0 +1,33 @@
+{
+    "medecins": [
+        {
+            "id": 1,
+            "nom": "Ahouandjinou",
+            "prenom": "Dr. F\u00e9lix",
+            "specialite": "Cardiologie",
+            "disponible": false
+        },
+        {
+            "id": 2,
+            "nom": "Tossou",
+            "prenom": "Dr. Rosine",
+            "specialite": "P\u00e9diatrie",
+            "disponible": true
+        },
+        {
+            "id": 3,
+            "nom": "Gnansounou",
+            "prenom": "Dr. Martial",
+            "specialite": "Neurologie",
+            "disponible": false
+        },
+        {
+            "id": 4,
+            "nom": "GANDJI",
+            "prenom": "Merveille",
+            "specialite": "Chirurgie",
+            "disponible": true
+        }
+    ],
+    "next_id": 5
+}
